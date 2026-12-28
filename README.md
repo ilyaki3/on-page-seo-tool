@@ -13,7 +13,7 @@ A free Chrome extension that checks the page you have open, gives it an on-page 
 3. Start with the first problem in the list. It shows what was found, where it is and how to fix it.
 4. Change the page, reload it and see the new score.
 
-There is no sign-up. It works in Chrome 123 or newer, and we also test it in Brave.
+There is no sign-up. It works in Chrome 123 or newer, and we also test it in Brave. The panel is in English, German, French, Spanish, Italian, Dutch, Swedish, Danish, Norwegian, Finnish and Russian.
 
 ## What it checks
 

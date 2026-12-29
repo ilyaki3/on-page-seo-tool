@@ -4,13 +4,13 @@ A free Chrome extension that checks the page you have open, gives it an on-page 
 
 **[Add to Chrome](https://chromewebstore.google.com/detail/ljodcigdmdeeljmfpfajjkimpnifkgik?hl=en)** · [Report a bug](../../issues) · [Privacy policy](https://docs.google.com/document/d/1UX53hDZPtDouuVuFACqUhe0Dgpk2QvvQCXy-q6p1CEQ/view?hl=en)
 
-![The panel shows a score of 70 and the first three fixes: no meta description, no main heading, four images without alt text](images/score.png)
+![The panel shows a score of 75 and four problems: no main heading, no description for search results, no main address, four images without a text description](images/score.png)
 
 ## How to use it
 
 1. Install the extension from the Chrome Web Store.
 2. Open any website and click the icon. The report opens in a side panel.
-3. Start with the first problem in the list. It shows what was found, where it is and how to fix it.
+3. Press **Fix all problems with your AI** and paste the copied task into ChatGPT, Claude or another AI. Or start with the first problem in the list yourself.
 4. Change the page, reload it and see the new score.
 
 There is no sign-up. It works in Chrome 123 or newer, and we also test it in Brave. The panel is in English, German, French, Spanish, Italian, Dutch, Swedish, Danish, Norwegian, Finnish and Russian.
@@ -18,7 +18,7 @@ There is no sign-up. It works in Chrome 123 or newer, and we also test it in Bra
 ## What it checks
 
 - **Google visibility:** robots.txt, noindex, canonical, server response, HTTPS, sitemap, hreflang
-- **Content:** title, meta description, headings, language, alt text, heavy and broken images
+- **Content:** title, meta description, the tree of headings, amount of text, language, alt text, heavy and broken images
 - **Links:** internal, external and nofollow links. One button tests up to 100 internal links and lists the ones that no longer open
 - **Structured data:** JSON-LD mistakes and missing required fields for common types such as Product, Recipe and Event
 - **Social posts:** Open Graph tags and the preview picture
@@ -26,35 +26,34 @@ There is no sign-up. It works in Chrome 123 or newer, and we also test it in Bra
 - **Target keyword:** whether your phrase is in the title, the main heading and four other places
 - **Speed:** how fast the main content appears and whether the layout jumps
 
-![An issue in the panel next to the page: the image without alt text is outlined in red](images/highlight.png)
+![A picture without alt text is outlined in red on the page, next to it are the score and the button that copies the fixes for an AI](images/highlight.png)
 
-Press **Highlight** to see a problem on the page. Press **Copy task** to hand the fix to an AI assistant or a developer.
+Press **Show on page** to see the visible problems on the page. Press **Report for a developer** if a person will fix them.
 
 ## How the score works
 
-The score is our own, Google does not publish one. It adds up 15 checks:
+The score is our own, Google does not publish one. It adds up 14 checks, and three more decide whether Google can show the page at all:
 
 | Check | Points |
 |---|---:|
-| The page has a title | 12 |
-| robots.txt lets Googlebot in | 10 |
-| No `noindex` in the code or in the server response | 10 |
-| The canonical address is right | 10 |
-| There is a meta description | 10 |
-| There is a visible H1 with text | 8 |
-| Images have an `alt` attribute | 7 |
-| The page opens without an error such as 404 | 5 |
-| HTTPS | 5 |
-| The title says more than "Home" or the domain name | 5 |
-| The page fits a phone screen (`viewport`) | 5 |
-| Links have an address and a name | 4 |
-| The page language is set | 3 |
-| JSON-LD has no syntax errors | 3 |
-| Four Open Graph tags are set | 3 |
+| The page has a title | 15 |
+| The page fits a phone screen (`viewport`) | 12 |
+| There is enough text to understand the page | 12 |
+| There is a visible H1 with text | 11 |
+| HTTPS | 10 |
+| The canonical address is right | 8 |
+| There is a meta description | 8 |
+| The title says more than "Home" or the domain name | 6 |
+| Images have an `alt` attribute | 6 |
+| A long text has subheadings | 4 |
+| Links have an address and a name | 3 |
+| JSON-LD has no syntax errors | 2 |
+| Four Open Graph tags are set | 2 |
+| The page language is set | 1 |
 
 - If a check does not apply, it is left out and does not lower the score. An example is alt text on a page without images.
 - Some checks can lose only a part of their points. If one image of ten has no `alt`, you lose a tenth.
-- If Google can't show the page at all because of robots.txt, `noindex` or an error such as 404, the score is never above 30.
+- robots.txt, `noindex` and the answer of the server give no points. If one of them keeps the page out of Google, the score is never above 30.
 - 90 and more is Good, 70 to 89 is Needs work, below 70 is Poor.
 - Speed, the target keyword and the AI search section never change the score.
 
